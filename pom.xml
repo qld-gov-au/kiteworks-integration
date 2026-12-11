@@ -243,7 +243,7 @@
             <id>skip-it-tests</id>
             <activation>
                 <property>
-                    <name>!env.KITEWORKS_SIGNATURE_KEY</name>
+                    <name>!env.KITEWORKS_USERNAME</name>
                 </property>
             </activation>
             <properties>
@@ -265,7 +265,7 @@
                                 <configuration>
                                     <executable>echo</executable>
                                     <arguments>
-                                        <argument>::warning:: [WARNING] Integration tests skipped: KITEWORKS_CLIENT_APP_SCOPES ;KITEWORKS_USER_ID ;KITEWORKS_CLIENT_SECRET ;KITEWORKS_ACCESS_TOKEN_URI ;KITEWORKS_CLIENT_ID; KITEWORKS_SIGNATURE_KEY ;KITEWORKS_BASE_URI ;KITEWORKS_REDIRECT_URI environment variable/s may not be set.</argument>
+                                        <argument>::warning:: [WARNING] Integration tests skipped: Please ensure environment variable/s are set.</argument>
                                     </arguments>
                                 </configuration>
                             </execution>

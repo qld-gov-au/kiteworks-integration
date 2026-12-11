@@ -28,17 +28,21 @@ public class KiteworksServiceTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
         kiteworksConfig = new KiteworksConfig();
-        kiteworksService = new KiteworksService(kiteworksConfig);
+
 
         // Mocking ApiClient creation to avoid actual instantiation
-        kiteworksConfig.withSignatureKey("abc123");
-        kiteworksConfig.withAuthorizationGrantType("user_credentials");
+        kiteworksConfig.withAuthorizationGrantType("jwt");
+        kiteworksConfig.withIssuer("abc");
+        kiteworksConfig.withPrivateKey("abc123");
+        kiteworksConfig.setAudience("abc222");
+        kiteworksConfig.withUsername("username");
         kiteworksConfig.withBaseUri("https://kiteworks.dcj.nsw.gov.au/");
         kiteworksConfig.withClientId("client-id");
         kiteworksConfig.withClientSecret("client-secret");
-        kiteworksConfig.withUsername("username");
-        kiteworksConfig.withPassword("password");
         kiteworksConfig.withScope("*/*/*");
+
+        kiteworksService = new KiteworksService(kiteworksConfig);
+
         when(apiClient.getBaseUri()).thenReturn("https://kiteworks.dcj.nsw.gov.au/");
     }
 

@@ -16,4 +16,4 @@ kiteworks:
   issuer: https://yourapp.com/
   access-token-uri: https://kiteworks.dcj.nsw.gov.au/oauth/token
   user-agent: kiteworks-client 1.0
-  kiteworks-api-version: '24'
+  kiteworks-api-version: '28'

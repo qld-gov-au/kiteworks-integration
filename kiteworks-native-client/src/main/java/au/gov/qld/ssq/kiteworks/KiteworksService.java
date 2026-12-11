@@ -33,15 +33,13 @@ public class KiteworksService {
         if (Objects.isNull(apiClient)) {
 
             if (Objects.isNull(config.getAuthorizationGrantType()) || config.getAuthorizationGrantType().isEmpty()) {
-                LOG.error("Kiteworks mode is not set, defaulting to User Credentials");
-                config.withAuthorizationGrantType(USER_CREDENTIALS.getValue());
+                LOG.error("Kiteworks mode is not set, defaulting to JWT Credentials");
+                config.withAuthorizationGrantType(JWT.getValue());
             }
 
             Consumer<HttpRequest.Builder> kiteworksOAuthInterceptor;
             if (JWT.equals(KiteworksConfig.Mode.fromValue(config.getAuthorizationGrantType()))) {
                 kiteworksOAuthInterceptor = new KitworksJwtOAuthInterceptor(config);
-            } else if (USER_CREDENTIALS.equals(KiteworksConfig.Mode.fromValue(config.getAuthorizationGrantType()))) {
-                kiteworksOAuthInterceptor = new KiteworksUserCredentialOAuthInterceptor(config);
             } else {
                 throw new IllegalArgumentException("Invalid mode: " + config.getAuthorizationGrantType());
             }

@@ -5,8 +5,7 @@ import java.util.Objects;
 public class KiteworksConfig {
 
     public enum Mode {
-        SIGNATURE("signature"),
-        USER_CREDENTIALS("user_credentials"),
+        OAUTH("oauth"), //TODO: flesh out for those who wish to use this as an app, not server2server
         JWT("jwt");
 
         private final String value;
@@ -33,11 +32,9 @@ public class KiteworksConfig {
     private String baseUri; // e.g. Kiteworks base uri  https://kiteworks.dcj.nsw.gov.au/
     private String clientId;
     private String clientSecret;
-    private String authorizationGrantType; // e.g. 'signature' or 'user-credentials'
+    private String authorizationGrantType; // e.g. 'jwt'
     private String username; // e.g. the username of the user (used in User Credentials Authorization)
-    private String password; // e.g. the password of the user (used in User Credentials Authorization)
     private String signatureKey; // (used in Signature Authorization)
-    private String userId; // e.g. the uuid of the user (used in Signature Authorization)
     private String scope; // e.g. 'folders/* files/* mail/*' or '*/*/*'
     private String redirectUri; // e.g. what you configured for the client redirect url
     private String accessTokenUri; // e.g. defaults to "baseURI + oauth/token" i.e. https://kiteworks.dcj.nsw.gov.au/oauth/token
@@ -55,13 +52,12 @@ public class KiteworksConfig {
     }
     public KiteworksConfig(
             String baseUri, String clientId, String clientSecret, String signatureKey,
-            String userId, String scope, String redirectUri, String accessTokenUri, String userAgent, String kiteworksApiVersion,
-            String authorizationGrantType, String username, String password) {
+            String scope, String redirectUri, String accessTokenUri, String userAgent, String kiteworksApiVersion,
+            String authorizationGrantType, String username) {
         this.baseUri = baseUri;
         this.clientId = clientId;
         this.clientSecret = clientSecret;
         this.signatureKey = signatureKey;
-        this.userId = userId;
         this.scope = scope;
         this.redirectUri = redirectUri;
         this.accessTokenUri = accessTokenUri;
@@ -69,7 +65,6 @@ public class KiteworksConfig {
         this.kiteworksApiVersion = kiteworksApiVersion;
         this.authorizationGrantType = authorizationGrantType;
         this.username = username;
-        this.password = password;
     }
 
     public void setBaseUri(String baseUri) {
@@ -86,10 +81,6 @@ public class KiteworksConfig {
 
     public void setSignatureKey(String signatureKey) {
         this.signatureKey = signatureKey;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
     }
 
     public void setScope(String scope) {
@@ -141,15 +132,6 @@ public class KiteworksConfig {
 
     public KiteworksConfig withSignatureKey(String signatureKey) {
         this.signatureKey = signatureKey;
-        return this;
-    }
-
-    public String getUserId() {
-        return userId;
-    }
-
-    public KiteworksConfig withUserId(String userId) {
-        this.userId = userId;
         return this;
     }
 
@@ -229,19 +211,6 @@ public class KiteworksConfig {
 
     public KiteworksConfig withUsername(String username) {
         this.username = username;
-        return this;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public KiteworksConfig withPassword(String password) {
-        this.password = password;
         return this;
     }
 

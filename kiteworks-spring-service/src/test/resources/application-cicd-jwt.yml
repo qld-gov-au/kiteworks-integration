@@ -11,9 +11,9 @@ kiteworks:
   clientSecret: ${KITEWORKS_CLIENT_SECRET}
   privateKey: ${KITEWORKS_PRIVATE_KEY}
   audience: ${KITEWORKS_AUDIENCE_URI}
-  username: ${KITEWORKS_USER_ID}
+  username: ${KITEWORKS_USERNAME}
   scope: ${KITEWORKS_CLIENT_APP_SCOPES}
   issuer: ${KITEWORKS_ISSUER_URI}
   accessTokenUri: ${KITEWORKS_ACCESS_TOKEN_URI}
   userAgent: kiteworks-java-client
-  kiteworksApiVersion: 24
+  kiteworksApiVersion: 28
