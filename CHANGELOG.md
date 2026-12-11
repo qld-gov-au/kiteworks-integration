@@ -2,6 +2,17 @@
 ## [Unreleased]
 
 
+<a name="v4.0.0"></a>
+## [v4.0.0] - 2026-12-11
+### Pull Requests
+- Merge pull request [#320](https://github.com/qld-gov-au/kiteworks-integration/issues/320) from qld-gov-au/RemovalOfSignatureAndUsernamePassword
+  - Merge pull request [#318](https://github.com/qld-gov-au/kiteworks-integration/issues/318) from qld-gov-au/dependabot/maven/mockito-core-7e559aa3f7
+  - Merge pull request [#319](https://github.com/qld-gov-au/kiteworks-integration/issues/319) from qld-gov-au/dependabot/maven/exec-maven-plugin-431ebb86e2
+  - Merge pull request [#314](https://github.com/qld-gov-au/kiteworks-integration/issues/314) from qld-gov-au/dependabot/maven/openapi-generator-maven-plugin-15d7ff46ff
+  - Merge pull request [#313](https://github.com/qld-gov-au/kiteworks-integration/issues/313) from qld-gov-au/update-changelog
+  - Merge pull request [#311](https://github.com/qld-gov-au/kiteworks-integration/issues/311) from qld-gov-au/update-changelog
+  
+  
 <a name="v3.0.2"></a>
 ## [v3.0.2] - 2026-11-26
 ### Pull Requests
@@ -409,7 +420,8 @@
 <a name="v1.0.0"></a>
 ## v1.0.0 - 2024-07-29
 
-[Unreleased]: https://github.com/qld-gov-au/kiteworks-integration/compare/v3.0.2...HEAD
+[Unreleased]: https://github.com/qld-gov-au/kiteworks-integration/compare/v4.0.0...HEAD
+[v4.0.0]: https://github.com/qld-gov-au/kiteworks-integration/compare/v3.0.2...v4.0.0
 [v3.0.2]: https://github.com/qld-gov-au/kiteworks-integration/compare/v3.0.1...v3.0.2
 [v3.0.1]: https://github.com/qld-gov-au/kiteworks-integration/compare/v3.0.0...v3.0.1
 [v3.0.0]: https://github.com/qld-gov-au/kiteworks-integration/compare/v2.1.3...v3.0.0
