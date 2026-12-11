@@ -41,25 +41,19 @@ jobs:
         # Test required inputs
         KITEWORKS_ACTIVITY_LIST_UUID: ${{ secrets.KITEWORKS_ACTIVITY_LIST_UUID }}
         KITEWORKS_ACTIVITY_LIST2_UUID: ${{ secrets.KITEWORKS_ACTIVITY_LIST2_UUID }}
-        # All required
+        # All required for JWT auth
         KITEWORKS_BASE_URI: ${{ secrets.KITEWORKS_BASE_URI }}
         KITEWORKS_ACCESS_TOKEN_URI: ${{ secrets.KITEWORKS_ACCESS_TOKEN_URI }}
         KITEWORKS_CLIENT_APP_SCOPES: ${{ secrets.KITEWORKS_CLIENT_APP_SCOPES }}
         KITEWORKS_CLIENT_ID: ${{ secrets.KITEWORKS_CLIENT_ID }}
         KITEWORKS_CLIENT_SECRET: ${{ secrets.KITEWORKS_CLIENT_SECRET }}
-        #JWT required elements
         KITEWORKS_PRIVATE_KEY: ${{ secrets.KITEWORKS_PRIVATE_KEY }}
         KITEWORKS_AUDIENCE_URI: ${{ secrets.KITEWORKS_AUDIENCE_URI }}
-        KITEWORKS_ISSUER_URI: ${{ secrets.KITEWORKS_ISSUER_URI }}
-        # JWT + Username/Password required
         KITEWORKS_USERNAME: ${{ secrets.KITEWORKS_USERNAME }}
-        # Username/Password required
-        KITEWORKS_PASSWORD: ${{ secrets.KITEWORKS_PASSWORD }}
-        # Username/Password + Signature required
-        KITEWORKS_REDIRECT_URI: ${{ secrets.KITEWORKS_REDIRECT_URI }}
-        # Signature required
-        KITEWORKS_SIGNATURE_KEY: ${{ secrets.KITEWORKS_SIGNATURE_KEY }}
-        KITEWORKS_USER_ID: ${{ secrets.KITEWORKS_USER_ID }}
+        KITEWORKS_ISSUER_URI: ${{ secrets.KITEWORKS_ISSUER_URI }}
+        KITEWORKS_USER_AGENT: ${{ secrets.KITEWORKS_USER_AGENT }}
+
+
       run: mvn install  -Dspring.profiles.active=cicd -Pskip-gpg-signing
 
     - name: Package artifacts

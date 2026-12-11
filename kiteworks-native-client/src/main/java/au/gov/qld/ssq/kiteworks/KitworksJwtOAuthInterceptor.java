@@ -23,9 +23,6 @@ import java.util.function.Consumer;
  *
  * Only use this class for high trust applications that need to access the Kiteworks API as different users. Use with caution.
  *
- * Please use {@link KiteworksUserCredentialOAuthInterceptor} for low trust applications that need to access the Kiteworks API as a single user.
- * Or If your site can allow user interactions then Authorization code style https://developer.kiteworks.com/api-overview/authorization-code.htm
- *
  * Please see the Kiteworks API documentation for more information on OAuth 2.0 authorization.
  * <a href="https://developer.kiteworks.com/api-overview/jwt-authorization.htm">JWT Authorization flow</a>
  *

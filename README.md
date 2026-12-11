@@ -18,19 +18,21 @@ Please look up 1password for test secrets in note "kiteworks-integration"
 
 example command for secretes required for integration testing:
 ```bash
-KITEWORKS_USERNAME="" \
-KITEWORKS_PASSWORD="" \
-KITEWORKS_ACTIVITY_LIST_UUID="" \
-KITEWORKS_ACTIVITY_LIST2_UUID="" \
-KITEWORKS_CLIENT_APP_SCOPES="" \
-KITEWORKS_USER_ID="" \
-KITEWORKS_CLIENT_SECRET="" \
-KITEWORKS_USER_AGENT="" \
-KITEWORKS_ACCESS_TOKEN_URI="https://${SERVER}/oauth/token" \
-KITEWORKS_CLIENT_ID="" \
-KITEWORKS_SIGNATURE_KEY="" \
-KITEWORKS_BASE_URI="https://${SERVER}/" \
-KITEWORKS_REDIRECT_URI="https://${REDIRECTURI}" mvn verify
+export SERVER=""
+export KITEWORKS_ACTIVITY_LIST_UUID=""
+export KITEWORKS_ACTIVITY_LIST2_UUID=""
+export KITEWORKS_USER_AGENT="my-user-agent"
+export KITEWORKS_ACCESS_TOKEN_URI="https://${SERVER}/oauth/token"
+export KITEWORKS_BASE_URI="https://${SERVER}/"
+export KITEWORKS_ISSUER_URI="https://${APP_DOMAIN}/"
+export KITEWORKS_CLIENT_APP_SCOPES='*/*/*'
+export KITEWORKS_CLIENT_SECRET=''
+export KITEWORKS_CLIENT_ID=""
+export KITEWORKS_USERNAME="user@email"
+export KITEWORKS_PRIVATE_KEY=""
+export KITEWORKS_AUDIENCE_URI="https://${SERVER}"
+
+mvn verify
 ```
 
 IntelliJ environment args are without double quotes and split by ;
