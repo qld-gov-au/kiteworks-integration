@@ -69,8 +69,11 @@
                         <configuration>
                             <rules>
                                 <requireMavenVersion>
-                                    <version>3.7.0</version>
+                                    <version>3.9.0</version>
                                 </requireMavenVersion>
+                                <requireJavaVersion>
+                                    <version>21</version>
+                                </requireJavaVersion>
                             </rules>
                         </configuration>
                     </execution>
@@ -141,6 +144,7 @@
 
             <plugin>
                 <artifactId>maven-release-plugin</artifactId>
+                <version>3.3.1</version>
                 <configuration>
                     <goals>deploy</goals>
                     <!-- This changes the tag from artifactId-version to just version -->

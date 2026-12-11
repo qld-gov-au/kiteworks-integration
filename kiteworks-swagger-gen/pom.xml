@@ -87,7 +87,9 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <version>3.7.0</version>
                 <executions>
@@ -99,10 +101,10 @@
                         <configuration>
                             <rules>
                                 <requireMavenVersion>
-                                    <version>3</version>
+                                    <version>3.9.0</version>
                                 </requireMavenVersion>
                                 <requireJavaVersion>
-                                    <version>11</version>
+                                    <version>21</version>
                                 </requireJavaVersion>
                             </rules>
                         </configuration>
